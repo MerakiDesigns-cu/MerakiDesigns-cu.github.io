@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-S4Ns1ZWJLyN5+Hkc2NjRoY2JYhBN1qvOIsUp+l/waVo=' 'sha256-q4x+x1irtgnDWjRBEO8cJHsfG1YV5xd9JDHyMJl7e3M=' 'sha256-0LBS+yziRdfDFAwN4ziT0TgQjtLzu6eIOHxE1rZAJI4=' 'sha256-iG7deOfDacOIVstv3UiCt7E8KaP29e6nm/8xwZ3W1zc=' 'sha256-S/5IFLLiydNVtMQKg3KPuegk/i2Ngl/d8PJD5nLuTWc=' 'sha256-cBQef5+49Xt/j+ihiTXjYc2z2HlMBAHUo6MBoLTcXN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-S4Ns1ZWJLyN5+Hkc2NjRoY2JYhBN1qvOIsUp+l/waVo=' 'sha256-q4x+x1irtgnDWjRBEO8cJHsfG1YV5xd9JDHyMJl7e3M=' 'sha256-0LBS+yziRdfDFAwN4ziT0TgQjtLzu6eIOHxE1rZAJI4=' 'sha256-iG7deOfDacOIVstv3UiCt7E8KaP29e6nm/8xwZ3W1zc=' 'sha256-lXq40J34ab8ZLI3u9dCe/Rr4s5DprpfrRuC8DqynCBc=' 'sha256-cBQef5+49Xt/j+ihiTXjYc2z2HlMBAHUo6MBoLTcXN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meraki Designs · Diseño, webs y apps en La Habana</title>
@@ -195,7 +195,13 @@ radial-gradient(circle at 50% -6%, rgba(26, 23, 27, 0) 54%, rgba(26, 23, 27, .7)
 .tarjeta p { margin: 0; font-size: 15px; line-height: 1.45; }
 .tarjeta .tarjeta-titulo { margin-bottom: 6px; font-family: var(--titular); font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1.05; color: var(--naranja); }
 .tarjeta .tarjeta-titulo:last-child { margin-bottom: 0; }
-.sistema.eclipse .aro, .sistema.ver-eclipse #tarjeta-eclipse, .sistema.ver-alineacion #tarjeta-alineacion { opacity: 1; }
+.sistema.eclipse .aro, .sistema.ver-alineacion #tarjeta-alineacion { opacity: 1; }
+#tarjeta-alineacion { text-align: center; }
+.info { position: absolute; z-index: 40; left: 0; top: 0; width: max-content; max-width: min(290px, calc(100% - 16px)); padding: 14px 16px 16px; border: 2px solid var(--naranja); border-radius: var(--radio); background: var(--negro); color: var(--hueso); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
+.info p { margin: 0; font-size: 15px; line-height: 1.45; }
+.info .tarjeta-titulo { margin-bottom: 6px; font-family: var(--titular); font-weight: 900; text-transform: uppercase; font-size: 20px; line-height: 1.05; color: var(--naranja); }
+.sistema.ver-info .info { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+.sistema.ver-info #tarjeta-alineacion { opacity: 0; }
 .sistema.vivo .rayo { opacity: 0; transition: opacity .5s ease; }
 .sistema.alineacion .rayo, .sistema:not(.vivo) #tarjeta-alineacion { opacity: 1; }
 .leyenda ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 6px; }
@@ -255,7 +261,7 @@ radial-gradient(circle at 50% -6%, rgba(26, 23, 27, 0) 54%, rgba(26, 23, 27, .7)
 .sistema.activo .halo { animation: respirar 6s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
-.aro, .tarjeta, .sistema.vivo .rayo { transition: none; }
+.aro, .tarjeta, .info, .sistema.vivo .rayo { transition: none !important; }
 }
 .servicio { position: relative; padding: 80px 0 104px; }
 .oscuro { background: var(--negro); color: var(--hueso); }
@@ -579,25 +585,25 @@ html.anima .pasos[data-linea].visto::before { transform: none; }
                 </svg>
                 <span class="rayo" aria-hidden="true"></span>
                 <span class="halo" aria-hidden="true"></span>
-                <a class="estrella" href="#diseno" aria-label="Meraki Designs: Diseño"><span class="sol" aria-hidden="true"><span class="sol-meraki">Meraki</span><span class="sol-designs">Designs</span></span></a>
+                <a class="estrella" href="#diseno" aria-label="Meraki Designs: Diseño" data-titulo="Diseño" data-texto="El corazón de su idea: identidad visual, contenido para redes, flyers, tarjetas de presentación, vídeo y animación."><span class="sol" aria-hidden="true"><span class="sol-meraki">Meraki</span><span class="sol-designs">Designs</span></span></a>
                 <div class="ancla" data-planeta="I" style="--x:198.3;--y:16.6;--mx:-16.6;--my:170.5">
-                  <a class="planeta impresiona-p" href="#impresiona" aria-label="ImpresionA">
+                  <a class="planeta impresiona-p" href="#impresiona" aria-label="ImpresionA" data-titulo="ImpresionA" data-texto="Polaroids, fotos, pósters, stickers y fotos en imán. Todo en papel fotográfico.">
                     <span class="disco"><img src="logos/impresiona-icono-minima.svg" alt="" width="512" height="512"><span class="luz" aria-hidden="true"></span></span>
                     <span class="nombre" aria-hidden="true">ImpresionA</span>
                   </a>
                 </div>
                 <div class="ancla" data-planeta="D" style="--x:-306.2;--y:-24.4;--mx:24.4;--my:-263.3">
-                  <a class="planeta domyna-p" href="#domyna" aria-label="Domyna">
+                  <a class="planeta domyna-p" href="#domyna" aria-label="Domyna" data-titulo="Domyna" data-texto="La web que se ajusta a su negocio y lo hace brillar.">
                     <span class="aro" aria-hidden="true"></span>
                     <span class="disco" aria-hidden="true">D<span class="luz"></span></span>
                     <span class="nombre" aria-hidden="true">Domyna</span>
                   </a>
                 </div>
                 <div class="ancla ancla-luna" style="--x:-349.4;--y:5;--mx:-5;--my:-300.5">
-                  <a class="luna" href="#orbyta" aria-label="Orbyta"><span class="luna-disco" aria-hidden="true"><span class="luz"></span></span></a>
+                  <a class="luna" href="#orbyta" aria-label="Orbyta" data-titulo="Orbyta" data-texto="El servicio de mantenimiento de su web. El primer mes es gratis con todos los planes; después, disponible por un costo adicional."><span class="luna-disco" aria-hidden="true"><span class="luz"></span></span></a>
                 </div>
                 <div class="ancla" data-planeta="A" style="--x:405.6;--y:33.9;--mx:-33.9;--my:348.8">
-                  <a class="planeta aplika-p" href="#aplika" aria-label="Aplika">
+                  <a class="planeta aplika-p" href="#aplika" aria-label="Aplika" data-titulo="Aplika" data-texto="El sistema de gestión que respeta su tiempo y tranquilidad, aplicaciones que resuelven.">
                     <span class="anillo atras" aria-hidden="true"></span>
                     <span class="disco" aria-hidden="true">A<span class="luz"></span></span>
                     <span class="anillo delante" aria-hidden="true"></span>
@@ -606,17 +612,15 @@ html.anima .pasos[data-linea].visto::before { transform: none; }
                 </div>
               </div>
             </div>
-            <!-- Las tarjetas de los dos momentos: aparecen y se van solo con opacidad. Su texto también está fijo
-                 (el de «En perfecta sintonía», bajo la leyenda; el de Orbyta, en su franja de Domyna) -->
+            <!-- La tarjeta de la alineación: aparece y se va solo con opacidad. Su texto también está fijo, bajo la leyenda -->
             <div class="tarjetas">
-              <div class="tarjeta" id="tarjeta-eclipse" aria-hidden="true">
-                <p class="tarjeta-titulo">Orbyta</p>
-                <p>El servicio de mantenimiento de su web. El primer mes es gratis con todos los planes; después, disponible por un costo adicional.</p>
-              </div>
               <div class="tarjeta" id="tarjeta-alineacion" aria-hidden="true">
                 <p class="tarjeta-titulo">En perfecta sintonía</p>
               </div>
             </div>
+            <!-- La descripción de cada cuerpo (sus data-titulo y data-texto): con el ratón encima, en el PC; la de Orbyta,
+                 también al pulsar la luna. La pone sistema.js junto al cuerpo; el sistema se para mientras se ve -->
+            <div class="info" id="info" aria-hidden="true"><p class="tarjeta-titulo"></p><p class="info-texto"></p></div>
           </div>
           <div class="leyenda">
             <ul>
@@ -1024,6 +1028,8 @@ html.anima .pasos[data-linea].visto::before { transform: none; }
     // C, el centro del escenario (donde está la estrella); T, el punto de la galaxia donde está el sistema
     var Z = { sx: 0, sy: 0, cx: 0, cy: 0, D: 0, s0: 0.4, tx: 0, ty: 0, y0: 0, y1: 1 };
     var meta = null;
+    // La descripción de un cuerpo (data-titulo y data-texto): el cuerpo que la tiene abierta y si se abrió con un toque
+    var cajaInfo = q('.info'), vista = q('.sistema-vista'), aLuna = q('.luna'), info = null, infoFijo = false;
 
     raiz.classList.add('vivo');
     cielo && estrellas(cielo);
@@ -1150,9 +1156,10 @@ html.anima .pasos[data-linea].visto::before { transform: none; }
         raiz.classList.toggle('eclipse', ev === 'eclipse');
         raiz.classList.toggle('alineacion', ev === 'alineacion');
       }
-      // La tarjeta aparece con su momento y se queda unos segundos más (el texto de Orbyta es largo)
+      // La tarjeta de la alineación aparece con su momento y se queda unos segundos más. El eclipse solo enciende
+      // el aro: la descripción de Orbyta sale al pulsar la luna (o con el ratón encima)
       var nueva = tarjeta;
-      if (ev) {
+      if (ev === 'alineacion') {
         if (ev !== tarjeta) { nueva = ev; tarjetaDesde = t; tarjetaHasta = t; }
         tarjetaHasta = Math.max(tarjetaHasta, t + SOSTENER[ev]);
       } else if (tarjeta && (e < 1 || t > tarjetaHasta || t < tarjetaDesde)) {
@@ -1160,9 +1167,7 @@ html.anima .pasos[data-linea].visto::before { transform: none; }
       }
       if (nueva !== tarjeta) {
         tarjeta = nueva;
-        // Las tarjetas quedan siempre ocultas para lectores de pantalla: su texto ya está fijo en la página
-        // («En perfecta sintonía», bajo la leyenda; Orbyta, en su franja de Domyna)
-        raiz.classList.toggle('ver-eclipse', tarjeta === 'eclipse');
+        // La tarjeta queda oculta para lectores de pantalla: su texto ya está fijo en la página, bajo la leyenda
         raiz.classList.toggle('ver-alineacion', tarjeta === 'alineacion');
       }
     }
@@ -1216,7 +1221,8 @@ html.anima .pasos[data-linea].visto::before { transform: none; }
       }
       // Con los planetas dentro de la estrella, el reloj vuelve a INICIO: el sistema empieza de cero cada vez que se forma
       if (e <= 0) reloj = O.INICIO;
-      var corre = e >= 1 && enVista && !enfocado && !document.hidden;
+      if (e < 1 && info) ocultarInfo(true);
+      var corre = e >= 1 && enVista && !enfocado && !info && !document.hidden;
       if (corre) {
         if (ultimo >= 0) reloj += Math.min(ahora - ultimo, 100) / 1000;
         ultimo = ahora;
@@ -1252,6 +1258,59 @@ html.anima .pasos[data-linea].visto::before { transform: none; }
       enVista = false;
       raiz.classList.remove('activo');
       parar();
+    }
+
+    // ---------- La descripción de cada cuerpo ----------
+    // Con ratón, al pasar por encima de un cuerpo; con el teclado, al llegar a él; y la de Orbyta, al pulsar la luna
+    // (en el móvil, la única forma). Sale junto al cuerpo, del lado con más sitio, y el sistema se para mientras se ve
+    function mostrarInfo(el, fijo) {
+      if (!cajaInfo || !vista) return;
+      info = el;
+      infoFijo = !!fijo;
+      cajaInfo.firstChild.textContent = el.getAttribute('data-titulo');
+      cajaInfo.lastChild.textContent = el.getAttribute('data-texto');
+      raiz.classList.add('ver-info');
+      var cuerpo = el.querySelector('.disco, .luna-disco') || el;
+      var rv = vista.getBoundingClientRect(), rc = cuerpo.getBoundingClientRect();
+      var w = cajaInfo.offsetWidth, h = cajaInfo.offsetHeight, sep = 14;
+      var x = Math.max(8, Math.min(rv.width - w - 8, rc.left + rc.width / 2 - rv.left - w / 2));
+      var arriba = rc.top - rv.top - h - sep, abajo = rc.bottom - rv.top + sep;
+      var y = rc.top + rc.height / 2 - rv.top > rv.height / 2 ? arriba : abajo;
+      if (y < 0) y = abajo;
+      if (y + h > rv.height) y = arriba;
+      y = Math.max(0, Math.min(rv.height - h, y));
+      cajaInfo.style.left = Math.round(x) + 'px';
+      cajaInfo.style.top = Math.round(y) + 'px';
+    }
+    function ocultarInfo() {
+      if (!info) return;
+      info = null;
+      infoFijo = false;
+      raiz.classList.remove('ver-info');
+      if (!reducir) pedir();
+    }
+    var conRaton = mm('(hover: hover) and (pointer: fine)').matches;
+    [].forEach.call(escenario.querySelectorAll('[data-titulo]'), function (el) {
+      if (conRaton) {
+        el.addEventListener('mouseenter', function () { if (info !== el) mostrarInfo(el, false); });
+        el.addEventListener('mouseleave', function () { if (!infoFijo) ocultarInfo(); });
+      }
+      el.addEventListener('focus', function () {
+        var visible = true;
+        try { visible = el.matches(':focus-visible'); } catch (err) { /* sin :focus-visible, siempre */ }
+        if (visible) mostrarInfo(el, false);
+      });
+      el.addEventListener('blur', function () { if (!infoFijo) ocultarInfo(); });
+    });
+    if (aLuna) {
+      aLuna.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (info === aLuna && infoFijo) ocultarInfo();
+        else mostrarInfo(aLuna, true);
+      });
+      document.addEventListener('click', function (ev) {
+        if (infoFijo && !aLuna.contains(ev.target)) ocultarInfo();
+      });
     }
 
     medir();
