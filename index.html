@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-S4Ns1ZWJLyN5+Hkc2NjRoY2JYhBN1qvOIsUp+l/waVo=' 'sha256-q4x+x1irtgnDWjRBEO8cJHsfG1YV5xd9JDHyMJl7e3M=' 'sha256-0LBS+yziRdfDFAwN4ziT0TgQjtLzu6eIOHxE1rZAJI4=' 'sha256-iG7deOfDacOIVstv3UiCt7E8KaP29e6nm/8xwZ3W1zc=' 'sha256-6q16oZrNE9Sq1in+tMO2DTb3S2K0qMr99d2MBUJddJ4=' 'sha256-jHli+7Ro4DB8ggHKKOK1lnm/UGk3TlhaxoFITm0OmKE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-S4Ns1ZWJLyN5+Hkc2NjRoY2JYhBN1qvOIsUp+l/waVo=' 'sha256-q4x+x1irtgnDWjRBEO8cJHsfG1YV5xd9JDHyMJl7e3M=' 'sha256-0LBS+yziRdfDFAwN4ziT0TgQjtLzu6eIOHxE1rZAJI4=' 'sha256-iG7deOfDacOIVstv3UiCt7E8KaP29e6nm/8xwZ3W1zc=' 'sha256-S/5IFLLiydNVtMQKg3KPuegk/i2Ngl/d8PJD5nLuTWc=' 'sha256-jHli+7Ro4DB8ggHKKOK1lnm/UGk3TlhaxoFITm0OmKE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meraki Designs · Diseño, webs y apps en La Habana</title>
@@ -486,7 +486,7 @@ html { scroll-behavior: auto; }
   <section class="diseno" id="diseno" aria-labelledby="t-diseno">
     <div class="envoltura">
       <div class="diseno-cabeza">
-        <h2 id="t-diseno"><span class="marcador">Diseño</span></h2>
+        <h2 id="t-diseno">Diseño</h2>
         <p class="subtitulo">El corazón de su idea</p>
       </div>
       <div class="cartera">
@@ -1102,6 +1102,8 @@ html { scroll-behavior: auto; }
         // La entrada escala todo el planeta; la profundidad, solo el disco y sus anillos (--p en el CSS), no el nombre
         pl.cuerpo.style.transform = e < 1 ? 'scale(' + (0.3 + 0.7 * e).toFixed(3) + ')' : '';
         pl.cuerpo.style.setProperty('--p', escala.toFixed(3));
+        // El nombre no sale de la estrella con el planeta: aparece al final, cuando el planeta ya llega a su órbita
+        pl.nombre.style.opacity = e < 1 ? suave(tramo(e, 0.9, 1)).toFixed(3) : '';
         if (pl.luz) pl.luz.style.transform = giro(s[0], s[1]);
         if (c === 'D') { pD = p; zD = z; }
         if (c === 'A') angulo = Math.atan2(s[1], s[0]) * 180 / Math.PI;
