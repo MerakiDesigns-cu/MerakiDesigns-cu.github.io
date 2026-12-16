@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-S4Ns1ZWJLyN5+Hkc2NjRoY2JYhBN1qvOIsUp+l/waVo=' 'sha256-q4x+x1irtgnDWjRBEO8cJHsfG1YV5xd9JDHyMJl7e3M=' 'sha256-0LBS+yziRdfDFAwN4ziT0TgQjtLzu6eIOHxE1rZAJI4=' 'sha256-iG7deOfDacOIVstv3UiCt7E8KaP29e6nm/8xwZ3W1zc=' 'sha256-S/5IFLLiydNVtMQKg3KPuegk/i2Ngl/d8PJD5nLuTWc=' 'sha256-jHli+7Ro4DB8ggHKKOK1lnm/UGk3TlhaxoFITm0OmKE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-S4Ns1ZWJLyN5+Hkc2NjRoY2JYhBN1qvOIsUp+l/waVo=' 'sha256-q4x+x1irtgnDWjRBEO8cJHsfG1YV5xd9JDHyMJl7e3M=' 'sha256-0LBS+yziRdfDFAwN4ziT0TgQjtLzu6eIOHxE1rZAJI4=' 'sha256-iG7deOfDacOIVstv3UiCt7E8KaP29e6nm/8xwZ3W1zc=' 'sha256-S/5IFLLiydNVtMQKg3KPuegk/i2Ngl/d8PJD5nLuTWc=' 'sha256-cBQef5+49Xt/j+ihiTXjYc2z2HlMBAHUo6MBoLTcXN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meraki Designs · Diseño, webs y apps en La Habana</title>
@@ -442,7 +442,22 @@ background: var(--hueso) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @media (min-width: 900px) { .wa-fijo { right: 28px; bottom: 28px; } }
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
-}</style>
+}
+html.anima [data-r] { opacity: 0; transition: opacity .7s cubic-bezier(.2, .75, .25, 1), transform .9s cubic-bezier(.2, .75, .25, 1), clip-path 1s cubic-bezier(.65, 0, .25, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+html.anima [data-r="subir"] { transform: translateY(36px); }
+html.anima [data-r="titulo"] { transform: translateY(45%); }
+html.anima [data-r="escala"] { transform: translateY(40px) scale(.94); }
+html.anima [data-r="izq"] { transform: translateX(-40px); }
+html.anima [data-r="der"] { transform: translateX(40px); }
+html.anima [data-r="sello"] { transform: scale(.3) rotate(-120deg); }
+html.anima [data-r="corte"] { opacity: 1; clip-path: inset(0 100% 0 0 round 24px); }
+html.anima [data-r="pop"] { transform: scale(.5); }
+html.anima [data-r="pieza"] { transform: translateY(18px); transform-box: fill-box; }
+html.anima [data-r].visto { opacity: 1; transform: none; }
+html.anima [data-r="corte"].visto { clip-path: inset(0 0 0 0 round 24px); }
+html.anima .pasos[data-linea]::before { transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.4s cubic-bezier(.65, 0, .25, 1) .15s; }
+html.anima .pasos[data-linea].visto::before { transform: none; }
+@media (min-width: 900px) { html.anima .pasos[data-linea]::before { transform: scaleX(0); transform-origin: 0 50%; } }</style>
 <!-- La intro del logo es opcional: solo con JS, sin «reducir movimiento» y sin ancla en la URL. Sin esta clase,
      la portada sale ya en su estado final. Se quita sola a los 2,1 s, o antes si el visitante toca, desliza o pulsa una tecla -->
 <script>(function(d,w){if(w.location.hash||!w.matchMedia||!w.matchMedia("(prefers-reduced-motion: no-preference)").matches)return;var h=d.documentElement,e=["wheel","touchstart","pointerdown","keydown"],t;h.classList.add("intro");function fin(){clearTimeout(t);h.classList.remove("intro");e.forEach(function(n){w.removeEventListener(n,fin,true)})}t=setTimeout(fin,2100);e.forEach(function(n){w.addEventListener(n,fin,{capture:true,passive:true})});w.finIntro=fin})(document,window);</script>
@@ -727,7 +742,7 @@ html { scroll-behavior: auto; }
             <text y="10.5" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="29" fill="#e0deda">A</text>
             <path transform="rotate(-15)" d="M-46 0A46 12 0 0 0 46 0" fill="none" stroke="#f89127" stroke-width="3.5"/>
           </svg>
-          <h2 class="gran-titulo" id="t-aplika"><span class="marcador">Aplika</span></h2>
+          <h2 class="gran-titulo" id="t-aplika">Aplika</h2>
         </div>
         <p class="entradilla">El sistema de gestión que respeta su tiempo y tranquilidad, aplicaciones que resuelven</p>
       </div>
@@ -1482,6 +1497,93 @@ html { scroll-behavior: auto; }
     root.addEventListener("resize", function () { medir(); pedir(); });
     root.addEventListener("load", function () { medir(); pedir(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medir(); pedir(); });
+  })();
+
+  // ---------- Entrada de las secciones ----------
+  // Cada grupo entra cuando su primera pieza llega a pantalla: sus piezas hacen su gesto (data-r, en estilos.css)
+  // una detrás de otra (--i). La portada, la frase de transición y el Sistema tienen su propia animación.
+  // Sin JS, sin IntersectionObserver o con «reducir movimiento», todo se ve quieto desde el principio
+  var GRUPOS = [
+    // Diseño: el título sube, la tarjeta destacada crece y el índice entra desde la derecha
+    [["#t-diseno", "titulo"], [".diseno-cabeza .subtitulo", "subir"]],
+    [[".destacado", "escala"], [".indice li", "der"], [".incluye", "subir"]],
+    // Domyna: el sello gira hasta su sitio y la web dibujada se monta pieza a pieza
+    [[".sello-domyna", "sello"], ["#t-domyna", "titulo"], [".domyna .entradilla", "subir"], [".navegador", "escala"], [".navegador g[clip-path] > g", "pieza"]],
+    [[".planes .plan", "subir"]],
+    [[".orbyta-dibujo", "sello"], [".orbyta-texto", "izq"]],
+    // Aplika: el sello gira, la demo crece y la ventana del problema sube
+    [[".sello-aplika", "sello"], ["#t-aplika", "titulo"], [".aplika .entradilla", "subir"]],
+    [[".demo", "escala"], [".demo-lema", "subir"]],
+    [[".problema-cabeza", "izq"], [".problema-form", "subir"]],
+    // ImpresionA: la foto se descubre de izquierda a derecha y los productos salen uno a uno
+    [[".sello-impresiona", "sello"], ["#t-impresiona", "titulo"], [".impresiona-cabeza .entradilla", "subir"]],
+    [[".impresiona-foto", "corte"], [".impresiona-papel", "subir"], [".productos li", "pop"], [".impresiona-lista .boton", "subir"]],
+    // Cómo trabajamos: el título, y los pasos van apareciendo mientras se dibuja la línea que los une
+    [["#t-como", "titulo"]],
+    [[".pasos li", "subir"]],
+    // El formulario
+    [["#t-pedir", "titulo"], [".pedir-cabeza p", "subir"], [".servicios .opcion", "pop"], [".campos", "subir"]]
+  ];
+  if (!quieto && "IntersectionObserver" in window) (function () {
+    var grupos = [];
+    GRUPOS.forEach(function (g) {
+      var piezas = [], i = 0;
+      g.forEach(function (par) {
+        [].forEach.call(document.querySelectorAll(par[0]), function (el) {
+          el.setAttribute("data-r", par[1]);
+          el.style.setProperty("--i", String(Math.min(i++, 12)));
+          piezas.push(el);
+        });
+      });
+      if (piezas.length) grupos.push(piezas);
+    });
+    var pasos = $(".pasos");
+    if (pasos) pasos.setAttribute("data-linea", "");
+    document.documentElement.classList.add("anima");
+
+    // Al terminar su gesto, la pieza vuelve a sus estilos de siempre (por ejemplo, el :active de los botones)
+    var soltar = function (el) {
+      el.removeAttribute("data-r");
+      el.style.removeProperty("--i");
+    };
+    var ver = function (piezas) {
+      piezas.forEach(function (el) {
+        el.classList.add("visto");
+        var espera = 1000 + (parseFloat(el.style.getPropertyValue("--i")) || 0) * 90 + 200;
+        setTimeout(function () { soltar(el); el.classList.remove("visto"); }, espera);
+      });
+    };
+    var entrar = function (el) {
+      if (el.__dentro) return;
+      el.__dentro = true;
+      io.unobserve(el);
+      if (el.__grupo) ver(el.__grupo);
+      if (el === pasos) pasos.classList.add("visto");
+    };
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) entrar(e.target); });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    var vigilados = [];
+    grupos.forEach(function (piezas) {
+      piezas[0].__grupo = piezas;
+      vigilados.push(piezas[0]);
+      io.observe(piezas[0]);
+    });
+    if (pasos) { vigilados.push(pasos); io.observe(pasos); }
+    // Con un scroll muy rápido, un grupo puede cruzar la pantalla sin que el observador lo vea: el que ya quedó
+    // por encima de la pantalla también entra, para que nada se quede escondido
+    var revisando = false;
+    var revisar = function () {
+      revisando = false;
+      vigilados = vigilados.filter(function (el) {
+        if (el.__dentro) return false;
+        if (el.getBoundingClientRect().top < root.innerHeight * .88) { entrar(el); return false; }
+        return true;
+      });
+      if (!vigilados.length) root.removeEventListener("scroll", alScroll);
+    };
+    var alScroll = function () { if (!revisando) { revisando = true; root.requestAnimationFrame(revisar); } };
+    root.addEventListener("scroll", alScroll, { passive: true });
   })();
 
   // Sistema Meraki (sistema.js): sin él, el sistema queda quieto en la alineación y la leyenda funciona igual
